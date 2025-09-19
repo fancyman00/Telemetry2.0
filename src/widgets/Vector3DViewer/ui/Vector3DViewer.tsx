@@ -144,7 +144,7 @@ export const Vector3DViewer: FC = () => {
   return (
     <div className="card">
       <h3>3D Векторы</h3>
-      <div style={{ height: '400px', background: '#000' }}>
+      <div style={{ height: '250px', background: '#000' }}>
         <Canvas camera={{ position: [5, 5, 5], fov: 50 }}>
           <ambientLight intensity={0.5} />
           <pointLight position={[10, 10, 10]} />

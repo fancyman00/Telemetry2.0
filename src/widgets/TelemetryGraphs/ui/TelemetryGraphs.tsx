@@ -66,7 +66,7 @@ export const TelemetryGraphs: FC = () => {
       {/* Mag Moment Graph */}
       <div className="card">
         <h3>Mag Moment</h3>
-        <div style={{ height: '300px' }}>
+        <div style={{ height: '180px' }}>
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={prepareData(graphData.magMoment.x, graphData.magMoment.y, graphData.magMoment.z)}>
               <CartesianGrid strokeDasharray="3 3" stroke="#333" />
@@ -111,7 +111,7 @@ export const TelemetryGraphs: FC = () => {
       {/* Angular Velocity Graph */}
       <div className="card">
         <h3>Angular Velocity</h3>
-        <div style={{ height: '300px' }}>
+        <div style={{ height: '180px' }}>
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={prepareData(graphData.angularVelocity.x, graphData.angularVelocity.y, graphData.angularVelocity.z)}>
               <CartesianGrid strokeDasharray="3 3" stroke="#333" />
@@ -156,7 +156,7 @@ export const TelemetryGraphs: FC = () => {
       {/* Quaternions Graph */}
       <div className="card">
         <h3>Quaternions</h3>
-        <div style={{ height: '300px' }}>
+        <div style={{ height: '180px' }}>
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={prepareQuaternionData(graphData.quaternions.x, graphData.quaternions.y, graphData.quaternions.z, graphData.quaternions.w)}>
               <CartesianGrid strokeDasharray="3 3" stroke="#333" />
@@ -209,7 +209,7 @@ export const TelemetryGraphs: FC = () => {
       {/* Magnetic Field Graph */}
       <div className="card">
         <h3>Magnetic Field</h3>
-        <div style={{ height: '300px' }}>
+        <div style={{ height: '180px' }}>
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={prepareData(graphData.magneticField.x, graphData.magneticField.y, graphData.magneticField.z)}>
               <CartesianGrid strokeDasharray="3 3" stroke="#333" />

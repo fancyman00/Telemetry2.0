@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  # Development React app with hot reload
+  telemetry-app-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: telemetry-monitoring-dev
+    ports:
+      - "3001:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - CHOKIDAR_USEPOLLING=true
+    restart: unless-stopped
+    networks:
+      - telemetry-network
+
+networks:
+  telemetry-network:
+    driver: bridge
+
+volumes:
+  node_modules:

@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  # Main React application
+  telemetry-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: telemetry-monitoring
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+    restart: unless-stopped
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - telemetry-network
+
+  # WebSocket server removed - not needed for local network usage
+
+networks:
+  telemetry-network:
+    driver: bridge
+
+volumes:
+  node_modules:

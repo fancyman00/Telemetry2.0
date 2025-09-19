@@ -25,33 +25,33 @@ export const ConnectionStatus: FC = () => {
   return (
     <div className="card">
       <h3>Статус подключения</h3>
-      <div className="grid grid-2">
+      <div className="grid grid-4">
         <div>
           <div className="metric-label">Статус:</div>
-          <div className={`metric-value ${getStatusClass()}`}>
+          <div className={`metric-value ${getStatusClass()}`} style={{ fontSize: '12px' }}>
             {getStatusText()}
           </div>
           {connectionStatus.error && (
-            <div className="metric-value status-disconnected" style={{ fontSize: '12px', marginTop: '4px' }}>
+            <div className="metric-value status-disconnected" style={{ fontSize: '10px', marginTop: '2px' }}>
               {connectionStatus.error}
             </div>
           )}
         </div>
         <div>
-          <div className="metric-label">Пакетов получено:</div>
-          <div className="metric-value">
+          <div className="metric-label">Пакетов:</div>
+          <div className="metric-value" style={{ fontSize: '12px' }}>
             {connectionStatus.packetsReceived.toLocaleString()}
           </div>
         </div>
         <div>
-          <div className="metric-label">Последний пакет:</div>
-          <div className="metric-value" style={{ fontSize: '12px' }}>
+          <div className="metric-label">Последний:</div>
+          <div className="metric-value" style={{ fontSize: '10px' }}>
             {formatLastPacketTime()}
           </div>
         </div>
         <div>
-          <div className="metric-label">Частота обновления:</div>
-          <div className="metric-value" style={{ fontSize: '12px' }}>
+          <div className="metric-label">Частота:</div>
+          <div className="metric-value" style={{ fontSize: '10px' }}>
             {connectionStatus.packetsReceived > 0 ? '~' + Math.round(connectionStatus.packetsReceived / 10) + ' Hz' : '0 Hz'}
           </div>
         </div>

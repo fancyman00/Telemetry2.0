@@ -1,6 +1,12 @@
 import { TelemetryData } from '../types/telemetry';
 
-export class WebSocketService {
+export interface WebSocketServiceInterface {
+  connect(): void;
+  disconnect(): void;
+  isConnected(): boolean;
+}
+
+export class WebSocketService implements WebSocketServiceInterface {
   private ws: WebSocket | null = null;
   private url: string;
   private onData: (data: TelemetryData) => void;

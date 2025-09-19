@@ -1,10 +1,11 @@
 import { TelemetryData } from '../types/telemetry';
+import { WebSocketServiceInterface } from './websocket';
 
-export class MockWebSocketService {
+export class MockWebSocketService implements WebSocketServiceInterface {
   private onData: (data: TelemetryData) => void;
   private onStatusChange: (isConnected: boolean, error?: string) => void;
   private interval: NodeJS.Timeout | null = null;
-  private isConnected = false;
+  private _isConnected = false;
 
   constructor(
     onData: (data: TelemetryData) => void,
@@ -15,9 +16,9 @@ export class MockWebSocketService {
   }
 
   connect(): void {
-    if (this.isConnected) return;
+    if (this._isConnected) return;
     
-    this.isConnected = true;
+    this._isConnected = true;
     this.onStatusChange(true);
     
     // Generate mock data every 100ms
@@ -59,11 +60,11 @@ export class MockWebSocketService {
       clearInterval(this.interval);
       this.interval = null;
     }
-    this.isConnected = false;
+    this._isConnected = false;
     this.onStatusChange(false);
   }
 
   isConnected(): boolean {
-    return this.isConnected;
+    return this._isConnected;
   }
 }
